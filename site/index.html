@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free UTM Builder, Bulk Campaign Link Generator &amp; QR Studio | LinkForge</title>
+<meta name="description" content="Build clean UTM tracking links, generate a whole matrix of campaign URLs at once, decode existing tagged links, and download scannable QR codes as SVG or PNG. Free, private, and runs entirely in your browser.">
+<link rel="canonical" href="https://linkforge-utm-studio.pages.dev/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LinkForge UTM Studio: Bulk UTM Builder &amp; QR Codes">
+<meta property="og:description" content="Create consistent UTM campaign links one at a time or in bulk, inspect tagged URLs, and export QR codes. 100% in your browser.">
+<meta property="og:url" content="https://linkforge-utm-studio.pages.dev/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f7a5a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://linkforge-utm-studio.pages.dev/#app",
+      "name": "LinkForge UTM Studio",
+      "url": "https://linkforge-utm-studio.pages.dev/",
+      "description": "Free browser-based UTM builder with bulk campaign matrix generation, a URL inspector, a saved campaign sheet, and a client-side QR code generator.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Single UTM link builder with channel presets",
+        "Naming hygiene for lowercase and separator cleanup",
+        "Bulk UTM matrix generator with CSV export",
+        "Tagged URL inspector and decoder",
+        "Saved campaign sheet in local browser storage",
+        "QR code generator with SVG and PNG download"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://linkforge-utm-studio.pages.dev/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What are UTM parameters?",
+          "acceptedAnswer": { "@type": "Answer", "text": "UTM parameters are short tags added to the end of a URL, such as utm_source, utm_medium and utm_campaign. Analytics tools like Google Analytics 4 read them to report which source, channel and campaign sent each visit." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does LinkForge send my URLs to a server?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Every link, CSV file and QR code is generated inside your browser with JavaScript. Saved links stay in your browser's local storage until you delete them." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which UTM parameters are required?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Google recommends filling in utm_source, utm_medium and utm_campaign. utm_content, utm_term and utm_id are optional and useful for telling apart ads, keywords or campaign IDs." }
+        },
+        {
+          "@type": "Question",
+          "name": "Will the builder remove query parameters or #fragments already on my URL?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Existing non-UTM query parameters are kept, and the #fragment stays at the very end of the link. If the destination already carries a UTM tag and you enter a new value for it, the new value replaces the old one and the tool tells you." }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the bulk UTM generator work?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Enter one or more destination URLs and lists of sources, mediums, campaigns or variants. The tool creates every combination, removes duplicates, previews the result and exports a properly quoted CSV file." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I make a QR code for a tracked link?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The QR studio draws a QR code for the current tracked link in your browser and lets you download it as a scalable SVG or a high-resolution PNG, with adjustable colors, error correction and quiet zone." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to the builder</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/" aria-label="LinkForge UTM Studio home">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span>
+      LinkForge <small>UTM Studio</small>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/" aria-current="page">Builder</a>
+      <a href="/bulk-utm-builder/">Bulk builder</a>
+      <a href="/utm-guide/">UTM guide</a>
+      <a href="/ga4-channel-mapping/">GA4 channels</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <h1>Build, batch, and check campaign tracking links</h1>
+    <p class="lead">Create one tidy UTM link or a whole grid of them, see how GA4 is likely to group the traffic, decode links you already use, and turn any tracked link into a scannable QR code. Everything runs locally in your browser.</p>
+    <ul class="badges">
+      <li>No sign-up</li>
+      <li>Nothing uploaded</li>
+      <li>Bulk CSV export</li>
+      <li>QR codes as SVG &amp; PNG</li>
+    </ul>
+  </section>
+
+  <section class="wrap tool" id="tool" aria-label="UTM tools">
+    <div class="tabs" role="tablist" aria-label="Tools">
+      <button role="tab" id="tab-single" data-tab="single" aria-controls="panel-single" aria-selected="true">Single link builder</button>
+      <button role="tab" id="tab-bulk" data-tab="bulk" aria-controls="panel-bulk" aria-selected="false" tabindex="-1">Bulk matrix</button>
+      <button role="tab" id="tab-inspect" data-tab="inspect" aria-controls="panel-inspect" aria-selected="false" tabindex="-1">URL inspector</button>
+      <button role="tab" id="tab-sheet" data-tab="sheet" aria-controls="panel-sheet" aria-selected="false" tabindex="-1">Saved sheet <span class="count" data-sheet-count>0</span></button>
+    </div>
+
+    <!-- SINGLE -->
+    <div role="tabpanel" id="panel-single" aria-labelledby="tab-single">
+      <div class="panel-grid">
+        <div class="card">
+          <h2>Single UTM builder</h2>
+          <p class="sub">Pick a channel preset or type your own tags. The link updates as you type.</p>
+
+          <div class="field">
+            <label for="destination">Destination URL</label>
+            <input type="url" id="destination" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://example.com/landing-page">
+            <span class="hint">Existing query parameters and #fragments are preserved.</span>
+          </div>
+
+          <fieldset>
+            <legend>Channel presets</legend>
+            <div class="presets" id="presets"></div>
+          </fieldset>
+
+          <div class="two">
+            <div class="field">
+              <label for="utmSource">Source <code>utm_source</code></label>
+              <input type="text" id="utmSource" autocomplete="off" spellcheck="false" placeholder="google, newsletter, linkedin">
+              <span class="hint">Where the click comes from.</span>
+            </div>
+            <div class="field">
+              <label for="utmMedium">Medium <code>utm_medium</code></label>
+              <input type="text" id="utmMedium" autocomplete="off" spellcheck="false" placeholder="cpc, email, social">
+              <span class="hint">The type of channel.</span>
+            </div>
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="utmCampaign">Campaign <code>utm_campaign</code></label>
+              <input type="text" id="utmCampaign" autocomplete="off" spellcheck="false" placeholder="spring_launch">
+            </div>
+            <div class="field">
+              <label for="utmId">Campaign ID <code>utm_id</code> <span class="hint" style="display:inline">(optional)</span></label>
+              <input type="text" id="utmId" autocomplete="off" spellcheck="false" placeholder="cmp_2026_03">
+            </div>
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="utmContent">Content / variant <code>utm_content</code> <span class="hint" style="display:inline">(optional)</span></label>
+              <input type="text" id="utmContent" autocomplete="off" spellcheck="false" placeholder="header_cta, video_b">
+            </div>
+            <div class="field">
+              <label for="utmTerm">Term <code>utm_term</code> <span class="hint" style="display:inline">(optional)</span></label>
+              <input type="text" id="utmTerm" autocomplete="off" spellcheck="false" placeholder="paid keyword or audience">
+            </div>
+          </div>
+
+          <div class="options">
+            <label class="switch"><input type="checkbox" id="hygieneToggle" checked> Naming hygiene</label>
+            <div class="seg" role="radiogroup" aria-label="Separator for spaces">
+              <label><input type="radio" name="separator" value="_" checked> Spaces to _</label>
+              <label><input type="radio" name="separator" value="-"> Spaces to -</label>
+            </div>
+            <span class="hint" style="margin:0">Lowercases tags and removes characters that break URLs.</span>
+          </div>
+
+          <h3 style="margin-top:20px;font-size:1rem">Tracked link</h3>
+          <div class="output" id="singleOutput" aria-live="polite"></div>
+          <p id="singleChannel" class="stat" style="margin:10px 0 0"></p>
+          <ul class="notes" id="singleNotes"></ul>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="copySingleBtn">Copy link</button>
+            <button type="button" class="btn btn-accent" id="saveSingleBtn">Save to sheet</button>
+            <button type="button" class="btn btn-ghost" id="openSingleBtn">Open link</button>
+            <button type="button" class="btn btn-ghost" id="clearSingleBtn">Clear fields</button>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="card">
+            <h2>QR code studio</h2>
+            <p class="sub">A scannable QR code for your tracked link, drawn in your browser. No external QR service is contacted.</p>
+            <div class="qr-box" id="qrPreview"></div>
+            <p class="hint" id="qrMsg" aria-live="polite"></p>
+            <div class="qr-controls">
+              <div class="field"><label for="qrFg">Foreground</label><input type="color" id="qrFg" value="#0f1a16"></div>
+              <div class="field"><label for="qrBg">Background</label><input type="color" id="qrBg" value="#ffffff"></div>
+              <div class="field">
+                <label for="qrEcl">Error correction</label>
+                <select id="qrEcl">
+                  <option value="L">L: about 7% (smallest)</option>
+                  <option value="M" selected>M: about 15% (balanced)</option>
+                  <option value="Q">Q: about 25%</option>
+                  <option value="H">H: about 30% (best for print wear)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="qrSize">PNG size</label>
+                <select id="qrSize">
+                  <option value="512">512 px</option>
+                  <option value="1024" selected>1024 px</option>
+                  <option value="2048">2048 px</option>
+                  <option value="4096">4096 px</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="qrQuiet">Quiet zone</label>
+                <select id="qrQuiet">
+                  <option value="2">2 modules</option>
+                  <option value="4" selected>4 modules (recommended)</option>
+                  <option value="6">6 modules</option>
+                </select>
+              </div>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn btn-primary" id="qrPngBtn">Download PNG</button>
+              <button type="button" class="btn btn-ghost" id="qrSvgBtn">Download SVG</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BULK -->
+    <div role="tabpanel" id="panel-bulk" aria-labelledby="tab-bulk" hidden>
+      <div class="card">
+        <h2>Bulk UTM matrix generator</h2>
+        <p class="sub">List destination URLs (one per line) and the tag values you want to combine (one per line or separated by commas). Every combination becomes a tagged link.</p>
+        <form id="bulkForm" novalidate>
+          <div class="two">
+            <div class="field">
+              <label for="bulkDestinations">Destination URLs (one per line)</label>
+              <textarea id="bulkDestinations" spellcheck="false" placeholder="https://example.com/pricing&#10;https://example.com/demo"></textarea>
+            </div>
+            <div class="field">
+              <label for="bulkSources">Sources <code>utm_source</code></label>
+              <textarea id="bulkSources" spellcheck="false" placeholder="google, facebook, linkedin"></textarea>
+            </div>
+          </div>
+          <div class="three">
+            <div class="field">
+              <label for="bulkMediums">Mediums <code>utm_medium</code></label>
+              <textarea id="bulkMediums" spellcheck="false" placeholder="cpc, paid_social, email"></textarea>
+            </div>
+            <div class="field">
+              <label for="bulkCampaigns">Campaigns <code>utm_campaign</code></label>
+              <textarea id="bulkCampaigns" spellcheck="false" placeholder="spring_launch"></textarea>
+            </div>
+            <div class="field">
+              <label for="bulkContents">Content variants <code>utm_content</code></label>
+              <textarea id="bulkContents" spellcheck="false" placeholder="video_a, carousel_b"></textarea>
+            </div>
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="bulkTerms">Terms <code>utm_term</code> (optional)</label>
+              <textarea id="bulkTerms" spellcheck="false" style="min-height:64px" placeholder="keyword or audience"></textarea>
+            </div>
+            <div class="field">
+              <label for="bulkIds">Campaign IDs <code>utm_id</code> (optional)</label>
+              <textarea id="bulkIds" spellcheck="false" style="min-height:64px" placeholder="cmp_2026_03"></textarea>
+            </div>
+          </div>
+          <div class="options">
+            <label class="switch"><input type="checkbox" id="bulkHygiene" checked> Naming hygiene</label>
+            <div class="seg" role="radiogroup" aria-label="Separator for spaces">
+              <label><input type="radio" name="bulkSeparator" value="_" checked> Spaces to _</label>
+              <label><input type="radio" name="bulkSeparator" value="-"> Spaces to -</label>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Generate links</button>
+            <button type="button" class="btn btn-ghost" id="bulkExampleBtn">Load example</button>
+            <button type="button" class="btn btn-ghost" id="bulkClearBtn">Clear</button>
+          </div>
+        </form>
+
+        <div class="toolbar" style="margin-top:22px">
+          <p class="stat" id="bulkStatus" aria-live="polite"></p>
+          <div class="actions" style="margin:0">
+            <button type="button" class="btn btn-primary btn-sm" id="bulkCsvBtn">Export CSV</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="bulkCopyBtn">Copy all links</button>
+            <button type="button" class="btn btn-accent btn-sm" id="bulkSaveBtn">Save all to sheet</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Source</th><th>Medium</th><th>Campaign</th><th>Content</th><th>Likely GA4 channel</th><th>Tracked URL</th><th><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody id="bulkBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- INSPECT -->
+    <div role="tabpanel" id="panel-inspect" aria-labelledby="tab-inspect" hidden>
+      <div class="card">
+        <h2>URL inspector</h2>
+        <p class="sub">Paste any link to split it into its parts, list every UTM tag it carries, and flag naming problems such as mixed case or tags hidden after the #.</p>
+        <div class="field">
+          <label for="inspectInput">Link to inspect</label>
+          <input type="text" id="inspectInput" autocomplete="off" spellcheck="false" placeholder="Paste a tagged URL">
+        </div>
+        <div class="actions" style="margin-top:0"><button type="button" class="btn btn-ghost btn-sm" id="inspectSample">Try a sample link</button></div>
+        <div id="inspectResult"></div>
+      </div>
+    </div>
+
+    <!-- SHEET -->
+    <div role="tabpanel" id="panel-sheet" aria-labelledby="tab-sheet" hidden>
+      <div class="card">
+        <h2>Saved campaign sheet</h2>
+        <p class="sub">Saved links are stored only in this browser on this device. Clearing browser data removes them, so export a CSV for a backup.</p>
+        <div class="toolbar">
+          <div class="grow">
+            <label for="sheetSearch" class="sr-only">Search saved links</label>
+            <input type="search" id="sheetSearch" placeholder="Search by label, source, medium, campaign, or URL">
+          </div>
+          <div class="actions" style="margin:0">
+            <button type="button" class="btn btn-primary btn-sm" id="sheetCsvBtn">Export full CSV</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="sheetCsvFilteredBtn">Export search results</button>
+            <button type="button" class="btn btn-danger btn-sm" id="sheetClearBtn">Clear all</button>
+          </div>
+        </div>
+        <p class="stat" id="sheetStat" style="margin:0 0 10px"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Label</th><th>Saved</th><th>Source</th><th>Medium</th><th>Campaign</th><th>Content</th><th>Tracked URL</th><th>Actions</th></tr></thead>
+            <tbody id="sheetBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap content">
+    <h2>What this tool helps you get right</h2>
+    <div class="feature-grid">
+      <div class="feature">
+        <div class="ico" aria-hidden="true">1</div>
+        <h3>Consistent naming</h3>
+        <p>GA4 treats <code>Facebook</code> and <code>facebook</code> as two different sources. Naming hygiene lowercases every tag and swaps spaces for one separator, so reports stay in one row per channel.</p>
+      </div>
+      <div class="feature">
+        <div class="ico" aria-hidden="true">2</div>
+        <h3>Bulk without spreadsheets</h3>
+        <p>Launching the same campaign on five platforms and three landing pages means fifteen links. Enter the lists once and download a CSV with every combination, quoted correctly for Excel and Google Sheets.</p>
+      </div>
+      <div class="feature">
+        <div class="ico" aria-hidden="true">3</div>
+        <h3>Offline to online</h3>
+        <p>Print a QR code that points to a tagged link, and scans from flyers, packaging, or event booths show up as their own source and medium in analytics.</p>
+      </div>
+    </div>
+
+    <h2>The six UTM parameters at a glance</h2>
+    <div class="prose-table">
+      <table>
+        <thead><tr><th>Parameter</th><th>What it records</th><th>Example values</th><th>Needed?</th></tr></thead>
+        <tbody>
+          <tr><td><code>utm_source</code></td><td>The platform or publisher that sent the click</td><td>google, newsletter, linkedin</td><td>Recommended</td></tr>
+          <tr><td><code>utm_medium</code></td><td>The marketing channel type</td><td>cpc, email, social, paid_social</td><td>Recommended</td></tr>
+          <tr><td><code>utm_campaign</code></td><td>The promotion, launch, or theme</td><td>spring_launch, webinar_may</td><td>Recommended</td></tr>
+          <tr><td><code>utm_id</code></td><td>A campaign ID shared with ad platforms</td><td>cmp_2026_03</td><td>Optional</td></tr>
+          <tr><td><code>utm_term</code></td><td>Paid keyword or audience</td><td>running_shoes</td><td>Optional</td></tr>
+          <tr><td><code>utm_content</code></td><td>The specific ad, button, or creative variant</td><td>header_cta, video_b</td><td>Optional</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>For full naming rules, worked examples, and a checklist, read the <a href="/utm-guide/">UTM naming convention guide</a>. To see which GA4 channel a source and medium pair lands in, use the <a href="/ga4-channel-mapping/">GA4 channel grouping cheat sheet</a>.</p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <details class="faq"><summary>What are UTM parameters?</summary><p>UTM parameters are short tags added to the end of a URL, such as utm_source, utm_medium and utm_campaign. Analytics tools like Google Analytics 4 read them to report which source, channel and campaign sent each visit.</p></details>
+    <details class="faq"><summary>Does LinkForge send my URLs to a server?</summary><p>No. Every link, CSV file and QR code is generated inside your browser with JavaScript. Saved links stay in your browser's local storage until you delete them.</p></details>
+    <details class="faq"><summary>Which UTM parameters are required?</summary><p>Google recommends filling in utm_source, utm_medium and utm_campaign. utm_content, utm_term and utm_id are optional and useful for telling apart ads, keywords or campaign IDs.</p></details>
+    <details class="faq"><summary>Will the builder remove query parameters or #fragments already on my URL?</summary><p>No. Existing non-UTM query parameters are kept, and the #fragment stays at the very end of the link. If the destination already carries a UTM tag and you enter a new value for it, the new value replaces the old one and the tool tells you.</p></details>
+    <details class="faq"><summary>How does the bulk UTM generator work?</summary><p>Enter one or more destination URLs and lists of sources, mediums, campaigns or variants. The tool creates every combination, removes duplicates, previews the result and exports a properly quoted CSV file.</p></details>
+    <details class="faq"><summary>Can I make a QR code for a tracked link?</summary><p>Yes. The QR studio draws a QR code for the current tracked link in your browser and lets you download it as a scalable SVG or a high-resolution PNG, with adjustable colors, error correction and quiet zone.</p></details>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>LinkForge UTM Studio. Free campaign link tools that run in your browser.</div>
+    <div class="foot-links">
+      <a href="/bulk-utm-builder/">Bulk UTM builder</a>
+      <a href="/utm-guide/">UTM naming guide</a>
+      <a href="/ga4-channel-mapping/">GA4 channel mapping</a>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/qrcode-generator.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

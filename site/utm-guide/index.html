@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UTM Naming Convention Guide: Rules, Template &amp; Checklist | LinkForge</title>
+<meta name="description" content="Learn how to name UTM parameters consistently: lowercase rules, separator choices, a medium vocabulary, common mistakes, and a pre-launch checklist for campaign links.">
+<link rel="canonical" href="https://linkforge-utm-studio.pages.dev/utm-guide/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:title" content="UTM Naming Convention Guide: Rules, Template &amp; Checklist | LinkForge">
+<meta property="og:description" content="Learn how to name UTM parameters consistently: lowercase rules, separator choices, a medium vocabulary, common mistakes, and a pre-launch checklist for campaign links.">
+<meta property="og:url" content="https://linkforge-utm-studio.pages.dev/utm-guide/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f7a5a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "UTM naming convention guide",
+      "description": "Rules, templates, and a checklist for consistent UTM campaign tagging.",
+      "url": "https://linkforge-utm-studio.pages.dev/utm-guide/",
+      "dateModified": "2026-12-09",
+      "author": {
+        "@type": "Organization",
+        "name": "LinkForge UTM Studio"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should UTM values be lowercase?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Analytics tools treat uppercase and lowercase as different values, so Facebook and facebook show up as two sources. Use lowercase everywhere and pick one separator for spaces."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use UTM tags on internal links?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Avoid it. Tagging links between pages on your own site starts a new campaign session and hides the original source. Use UTM tags only on links that bring people to your site from somewhere else."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where does the #fragment go when I add UTM tags?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "UTM tags belong in the query string, which comes before the #. A tag placed after the # is read as part of the fragment and is usually ignored by analytics."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is utm_id used for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "utm_id stores a campaign ID. It helps connect manually tagged links with campaign data imported from ad platforms that identify campaigns by ID."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LinkForge UTM Studio",
+          "item": "https://linkforge-utm-studio.pages.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "UTM naming guide",
+          "item": "https://linkforge-utm-studio.pages.dev/utm-guide/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/" aria-label="LinkForge UTM Studio home">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span>
+      LinkForge <small>UTM Studio</small>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/">Builder</a>
+      <a href="/bulk-utm-builder/">Bulk builder</a>
+      <a href="/utm-guide/" aria-current="page">UTM guide</a>
+      <a href="/ga4-channel-mapping/">GA4 channels</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="wrap breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / UTM naming guide</nav>
+  <section class="wrap hero" style="padding-top:14px">
+    <h1>UTM naming convention guide</h1>
+    <p class="lead">A practical rulebook for tagging campaign links so that every report groups traffic the way you expect. Includes a naming template, worked examples, and a pre-launch checklist.</p>
+  </section>
+  <article class="wrap content">
+    <h2>How a tagged link is put together</h2>
+    <p>A tagged link has three parts: the destination, a question mark that starts the query string, and one or more <code>key=value</code> pairs joined by ampersands. If the page uses an anchor, the <code>#fragment</code> always comes last.</p>
+    <div class="output" style="margin:12px 0">https://example.com/pricing<span class="k">?utm_source=</span><span class="v">linkedin</span>&amp;<span class="k">utm_medium=</span><span class="v">paid_social</span>&amp;<span class="k">utm_campaign=</span><span class="v">spring_launch</span>#plans</div>
+    <p>The <a href="/">single link builder</a> assembles this for you and keeps any parameters or fragments the destination already has.</p>
+
+    <h2>Five rules that prevent messy reports</h2>
+    <ol>
+      <li><strong>Lowercase everything.</strong> <code>Email</code>, <code>email</code>, and <code>EMAIL</code> are three separate rows in most analytics tools.</li>
+      <li><strong>Choose one separator.</strong> Use underscores (<code>spring_launch</code>) or hyphens (<code>spring-launch</code>), but not both across your team.</li>
+      <li><strong>Keep a fixed vocabulary for medium.</strong> Decide which medium means paid social, organic social, email, and display, then write it down. GA4 channel grouping depends on these exact words.</li>
+      <li><strong>Put the platform in the source, the channel type in the medium.</strong> Source answers "who sent the click" and medium answers "what kind of placement was it".</li>
+      <li><strong>Never tag internal links.</strong> UTMs on links within your own site overwrite the visitor's original source.</li>
+    </ol>
+
+    <h2>A naming template teams can share</h2>
+    <div class="prose-table"><table>
+      <thead><tr><th>Parameter</th><th>Pattern</th><th>Good example</th><th>Avoid</th></tr></thead>
+      <tbody>
+        <tr><td><code>utm_source</code></td><td>platform name, lowercase</td><td><code>linkedin</code></td><td><code>LinkedIn Ads Q1</code></td></tr>
+        <tr><td><code>utm_medium</code></td><td>channel type from your vocabulary</td><td><code>paid_social</code></td><td><code>sponsored-post-boost</code></td></tr>
+        <tr><td><code>utm_campaign</code></td><td>theme + period</td><td><code>spring_launch_2026</code></td><td><code>Campaign #4 (final)</code></td></tr>
+        <tr><td><code>utm_content</code></td><td>creative or placement variant</td><td><code>carousel_b</code></td><td><code>the blue one</code></td></tr>
+        <tr><td><code>utm_term</code></td><td>keyword or audience</td><td><code>payroll_software</code></td><td>spaces and punctuation</td></tr>
+        <tr><td><code>utm_id</code></td><td>stable campaign ID</td><td><code>cmp_2026_03</code></td><td>reusing IDs across campaigns</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Suggested medium vocabulary</h2>
+    <div class="prose-table"><table>
+      <thead><tr><th>Placement</th><th>utm_source</th><th>utm_medium</th></tr></thead>
+      <tbody>
+        <tr><td>Google Ads search campaign</td><td><code>google</code></td><td><code>cpc</code></td></tr>
+        <tr><td>Paid post on Facebook or Instagram</td><td><code>facebook</code> or <code>instagram</code></td><td><code>paid_social</code></td></tr>
+        <tr><td>Organic post on X or LinkedIn</td><td><code>x</code> or <code>linkedin</code></td><td><code>social</code></td></tr>
+        <tr><td>Newsletter or marketing email</td><td><code>newsletter</code></td><td><code>email</code></td></tr>
+        <tr><td>YouTube description or end screen</td><td><code>youtube</code></td><td><code>video</code></td></tr>
+        <tr><td>Podcast show notes</td><td><code>podcast</code></td><td><code>audio</code></td></tr>
+        <tr><td>Printed QR code</td><td><code>flyer</code> or <code>packaging</code></td><td><code>qr</code></td></tr>
+        <tr><td>Partner or affiliate link</td><td>partner name</td><td><code>affiliate</code> or <code>referral</code></td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout">Mediums such as <code>qr</code> and <code>print</code> are not part of GA4's default channel rules, so those visits can land in <strong>Unassigned</strong>. If that matters to you, create a custom channel group in GA4 or use a medium GA4 recognizes, such as <code>referral</code>.</div>
+
+    <h2>Common mistakes</h2>
+    <ul>
+      <li><strong>Spaces in values.</strong> They turn into <code>%20</code> or <code>+</code>, which makes links ugly and can split rows.</li>
+      <li><strong>Duplicate parameter names.</strong> Two <code>utm_source</code> values on one link leave the result up to the analytics tool.</li>
+      <li><strong>Tags after the #.</strong> Anchors must come last; anything after <code>#</code> is a fragment.</li>
+      <li><strong>Personal data in tags.</strong> Never put names, email addresses, or IDs that identify a person into a URL.</li>
+      <li><strong>Shorteners that strip parameters.</strong> Test a shortened link before a campaign goes live.</li>
+    </ul>
+
+    <h2>Pre-launch checklist</h2>
+    <ul>
+      <li>Source, medium, and campaign are all filled in.</li>
+      <li>All values are lowercase and use the team's separator.</li>
+      <li>The medium matches your vocabulary and maps to the GA4 channel you expect (see the <a href="/ga4-channel-mapping/">GA4 channel cheat sheet</a>).</li>
+      <li>The link opens the right page and the tags survive any redirect.</li>
+      <li>The link is recorded in a campaign sheet so teammates reuse the same spelling. The <a href="/#sheet">saved sheet</a> in this studio does that in your browser.</li>
+    </ul>
+
+    <h2>FAQ</h2>
+<details class="faq"><summary>Should UTM values be lowercase?</summary><p>Yes. Analytics tools treat uppercase and lowercase as different values, so Facebook and facebook show up as two sources. Use lowercase everywhere and pick one separator for spaces.</p></details>
+<details class="faq"><summary>Can I use UTM tags on internal links?</summary><p>Avoid it. Tagging links between pages on your own site starts a new campaign session and hides the original source. Use UTM tags only on links that bring people to your site from somewhere else.</p></details>
+<details class="faq"><summary>Where does the #fragment go when I add UTM tags?</summary><p>UTM tags belong in the query string, which comes before the #. A tag placed after the # is read as part of the fragment and is usually ignored by analytics.</p></details>
+<details class="faq"><summary>What is utm_id used for?</summary><p>utm_id stores a campaign ID. It helps connect manually tagged links with campaign data imported from ad platforms that identify campaigns by ID.</p></details>
+  </article>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>LinkForge UTM Studio. Free campaign link tools that run in your browser.</div>
+    <div class="foot-links">
+      <a href="/">UTM builder</a>
+      <a href="/bulk-utm-builder/">Bulk UTM builder</a>
+      <a href="/utm-guide/">UTM naming guide</a>
+      <a href="/ga4-channel-mapping/">GA4 channel mapping</a>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

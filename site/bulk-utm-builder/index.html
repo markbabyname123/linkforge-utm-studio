@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulk UTM Builder: Generate Campaign Link Combinations &amp; Export CSV | LinkForge</title>
+<meta name="description" content="Free bulk UTM builder. Enter destination URLs and lists of sources, mediums, campaigns, and variants to generate every tagged link combination and export a clean CSV.">
+<link rel="canonical" href="https://linkforge-utm-studio.pages.dev/bulk-utm-builder/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bulk UTM Builder: Generate Campaign Link Combinations &amp; Export CSV | LinkForge">
+<meta property="og:description" content="Free bulk UTM builder. Enter destination URLs and lists of sources, mediums, campaigns, and variants to generate every tagged link combination and export a clean CSV.">
+<meta property="og:url" content="https://linkforge-utm-studio.pages.dev/bulk-utm-builder/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f7a5a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Bulk UTM Matrix Generator",
+      "url": "https://linkforge-utm-studio.pages.dev/bulk-utm-builder/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (web browser)",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Generate every combination of destination URLs and UTM sources, mediums, campaigns, and variants, then export CSV."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many links can the bulk builder create?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The number of links is the product of your lists: destinations times sources times mediums times campaigns times variants. One run can create up to 5,000 links, and duplicate links are removed automatically."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the CSV export safe to open in Excel or Google Sheets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Fields that contain commas, quotes, or line breaks are wrapped in quotes and inner quotes are doubled, following the CSV standard (RFC 4180). The file starts with a UTF-8 marker so accented characters display correctly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I separate values with commas instead of new lines?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes for tag values: sources, mediums, campaigns, and variants can be separated by commas or new lines. Destination URLs go one per line, because a URL can itself contain a comma."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LinkForge UTM Studio",
+          "item": "https://linkforge-utm-studio.pages.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bulk UTM builder",
+          "item": "https://linkforge-utm-studio.pages.dev/bulk-utm-builder/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/" aria-label="LinkForge UTM Studio home">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span>
+      LinkForge <small>UTM Studio</small>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/">Builder</a>
+      <a href="/bulk-utm-builder/" aria-current="page">Bulk builder</a>
+      <a href="/utm-guide/">UTM guide</a>
+      <a href="/ga4-channel-mapping/">GA4 channels</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="wrap breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / Bulk UTM builder</nav>
+  <section class="wrap hero" style="padding-top:14px">
+    <h1>Bulk UTM builder: tag dozens of campaign links at once</h1>
+    <p class="lead">Combine several landing pages with several platforms and creative variants in one step. Preview every tagged link, then export a clean CSV.</p>
+  </section>
+  <section class="wrap tool" id="tool" aria-label="Bulk UTM matrix generator">
+
+      <div class="card">
+        <h2>Bulk UTM matrix generator</h2>
+        <p class="sub">List destination URLs (one per line) and the tag values you want to combine (one per line or separated by commas). Every combination becomes a tagged link.</p>
+        <form id="bulkForm" novalidate>
+          <div class="two">
+            <div class="field">
+              <label for="bulkDestinations">Destination URLs (one per line)</label>
+              <textarea id="bulkDestinations" spellcheck="false" placeholder="https://example.com/pricing&#10;https://example.com/demo"></textarea>
+            </div>
+            <div class="field">
+              <label for="bulkSources">Sources <code>utm_source</code></label>
+              <textarea id="bulkSources" spellcheck="false" placeholder="google, facebook, linkedin"></textarea>
+            </div>
+          </div>
+          <div class="three">
+            <div class="field">
+              <label for="bulkMediums">Mediums <code>utm_medium</code></label>
+              <textarea id="bulkMediums" spellcheck="false" placeholder="cpc, paid_social, email"></textarea>
+            </div>
+            <div class="field">
+              <label for="bulkCampaigns">Campaigns <code>utm_campaign</code></label>
+              <textarea id="bulkCampaigns" spellcheck="false" placeholder="spring_launch"></textarea>
+            </div>
+            <div class="field">
+              <label for="bulkContents">Content variants <code>utm_content</code></label>
+              <textarea id="bulkContents" spellcheck="false" placeholder="video_a, carousel_b"></textarea>
+            </div>
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="bulkTerms">Terms <code>utm_term</code> (optional)</label>
+              <textarea id="bulkTerms" spellcheck="false" style="min-height:64px" placeholder="keyword or audience"></textarea>
+            </div>
+            <div class="field">
+              <label for="bulkIds">Campaign IDs <code>utm_id</code> (optional)</label>
+              <textarea id="bulkIds" spellcheck="false" style="min-height:64px" placeholder="cmp_2026_03"></textarea>
+            </div>
+          </div>
+          <div class="options">
+            <label class="switch"><input type="checkbox" id="bulkHygiene" checked> Naming hygiene</label>
+            <div class="seg" role="radiogroup" aria-label="Separator for spaces">
+              <label><input type="radio" name="bulkSeparator" value="_" checked> Spaces to _</label>
+              <label><input type="radio" name="bulkSeparator" value="-"> Spaces to -</label>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Generate links</button>
+            <button type="button" class="btn btn-ghost" id="bulkExampleBtn">Load example</button>
+            <button type="button" class="btn btn-ghost" id="bulkClearBtn">Clear</button>
+          </div>
+        </form>
+
+        <div class="toolbar" style="margin-top:22px">
+          <p class="stat" id="bulkStatus" aria-live="polite"></p>
+          <div class="actions" style="margin:0">
+            <button type="button" class="btn btn-primary btn-sm" id="bulkCsvBtn">Export CSV</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="bulkCopyBtn">Copy all links</button>
+            <button type="button" class="btn btn-accent btn-sm" id="bulkSaveBtn">Save all to sheet</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Source</th><th>Medium</th><th>Campaign</th><th>Content</th><th>Likely GA4 channel</th><th>Tracked URL</th><th><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody id="bulkBody"></tbody>
+          </table>
+        </div>
+      </div>
+  </section>
+  <article class="wrap content">
+    <h2>How the matrix works</h2>
+    <p>Each list you fill in becomes one dimension of a grid. The generator pairs every destination with every source, every medium, every campaign, and every variant. Empty lists are skipped, so you only multiply the dimensions you care about.</p>
+    <div class="prose-table"><table>
+      <thead><tr><th>Input</th><th>Values</th><th>Count</th></tr></thead>
+      <tbody>
+        <tr><td>Destinations</td><td><code>/pricing</code>, <code>/demo</code></td><td>2</td></tr>
+        <tr><td>Sources</td><td><code>google</code>, <code>facebook</code>, <code>linkedin</code>, <code>newsletter</code></td><td>4</td></tr>
+        <tr><td>Mediums</td><td><code>cpc</code>, <code>paid_social</code>, <code>email</code></td><td>3</td></tr>
+        <tr><td>Campaigns</td><td><code>spring_launch</code></td><td>1</td></tr>
+        <tr><td>Content variants</td><td><code>video_a</code>, <code>carousel_b</code></td><td>2</td></tr>
+        <tr><td><strong>Total links</strong></td><td>2 x 4 x 3 x 1 x 2</td><td><strong>48</strong></td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout">Tip: if each source should only pair with its own medium (google with cpc, newsletter with email), generate them in separate runs or delete the mismatched rows from the CSV. The matrix pairs every value with every other value.</div>
+
+    <h2>Step by step</h2>
+    <ol>
+      <li>Paste destination URLs, one per line. Existing query parameters and <code>#fragments</code> are kept.</li>
+      <li>Add sources, mediums, campaigns, and optional content, term, or campaign ID values.</li>
+      <li>Leave naming hygiene on to lowercase values and replace spaces with your chosen separator.</li>
+      <li>Review the preview, which also estimates the GA4 channel for each row.</li>
+      <li>Export the CSV, copy all links, or save them to the <a href="/#sheet">saved campaign sheet</a> in your browser.</li>
+    </ol>
+
+    <h2>CSV columns</h2>
+    <p>The export contains: Destination, utm_source, utm_medium, utm_campaign, utm_id, utm_term, utm_content, Likely GA4 channel, and Tracked URL. That layout drops straight into a campaign tracker or ad upload sheet.</p>
+
+    <h2>FAQ</h2>
+<details class="faq"><summary>How many links can the bulk builder create?</summary><p>The number of links is the product of your lists: destinations times sources times mediums times campaigns times variants. One run can create up to 5,000 links, and duplicate links are removed automatically.</p></details>
+<details class="faq"><summary>Is the CSV export safe to open in Excel or Google Sheets?</summary><p>Yes. Fields that contain commas, quotes, or line breaks are wrapped in quotes and inner quotes are doubled, following the CSV standard (RFC 4180). The file starts with a UTF-8 marker so accented characters display correctly.</p></details>
+<details class="faq"><summary>Can I separate values with commas instead of new lines?</summary><p>Yes for tag values: sources, mediums, campaigns, and variants can be separated by commas or new lines. Destination URLs go one per line, because a URL can itself contain a comma.</p></details>
+  </article>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>LinkForge UTM Studio. Free campaign link tools that run in your browser.</div>
+    <div class="foot-links">
+      <a href="/">UTM builder</a>
+      <a href="/bulk-utm-builder/">Bulk UTM builder</a>
+      <a href="/utm-guide/">UTM naming guide</a>
+      <a href="/ga4-channel-mapping/">GA4 channel mapping</a>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+name: Check site
+# Validates the static site on every push. Deploys run from markbabyname123/civic-sites (linkforge-deploy.yml),
+# which holds the Cloudflare token, so this repo needs no secrets.
+on:
+  push:
+    branches: [main]
+  pull_request: {}
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: "22" }
+      - name: JavaScript syntax
+        run: |
+          for f in site/assets/*.js; do node --check "$f" && echo "ok $f"; done
+      - name: Required files, JSON-LD and sitemap
+        run: |
+          for f in site/index.html site/utm-guide/index.html site/ga4-channel-mapping/index.html site/bulk-utm-builder/index.html site/robots.txt site/sitemap.xml site/404.html; do test -s "$f" || { echo "missing $f"; exit 1; }; done
+          python3 - <<'PY'
+          import json, re, glob, xml.dom.minidom
+          for f in glob.glob('site/**/*.html', recursive=True):
+              for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', open(f).read(), re.S):
+                  json.loads(m.group(1))
+              print('ok', f)
+          xml.dom.minidom.parse('site/sitemap.xml'); print('sitemap ok')
+          PY
+      - name: No placeholder affiliate links
+        run: "! grep -rniE 'via=your|affiliate-id|dub\\.co' site --include='*.html'"

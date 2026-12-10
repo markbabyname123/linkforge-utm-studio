@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GA4 Channel Grouping Cheat Sheet: UTM Source &amp; Medium Mapping | LinkForge</title>
+<meta name="description" content="See which GA4 Default Channel Group your UTM tags land in. A cheat sheet of manual-traffic channel rules, the paid medium pattern, and recommended source and medium pairs.">
+<link rel="canonical" href="https://linkforge-utm-studio.pages.dev/ga4-channel-mapping/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GA4 Channel Grouping Cheat Sheet: UTM Source &amp; Medium Mapping | LinkForge">
+<meta property="og:description" content="See which GA4 Default Channel Group your UTM tags land in. A cheat sheet of manual-traffic channel rules, the paid medium pattern, and recommended source and medium pairs.">
+<meta property="og:url" content="https://linkforge-utm-studio.pages.dev/ga4-channel-mapping/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f7a5a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "GA4 channel grouping cheat sheet",
+      "description": "How GA4 default channel group rules map utm_source and utm_medium values to channels.",
+      "url": "https://linkforge-utm-studio.pages.dev/ga4-channel-mapping/",
+      "dateModified": "2026-12-09",
+      "author": {
+        "@type": "Organization",
+        "name": "LinkForge UTM Studio"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I edit GA4's default channel group?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The default channel group is defined by Google and cannot be edited. To apply your own rules, create a custom channel group in GA4, which starts as a copy of the default group."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my tagged link show as Unassigned?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Unassigned means the source and medium did not match any default channel rule. Mediums such as qr, print, partner, or newsletter often cause this. Use a recognized medium like email or referral, or build a custom channel group."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does utm_medium=cpc always mean Paid Search?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A paid medium such as cpc is combined with the source. With a search engine source it is Paid Search, with a social source it is Paid Social, and with an unknown source it is Paid Other."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LinkForge UTM Studio",
+          "item": "https://linkforge-utm-studio.pages.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "GA4 channel mapping",
+          "item": "https://linkforge-utm-studio.pages.dev/ga4-channel-mapping/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/" aria-label="LinkForge UTM Studio home">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span>
+      LinkForge <small>UTM Studio</small>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/">Builder</a>
+      <a href="/bulk-utm-builder/">Bulk builder</a>
+      <a href="/utm-guide/">UTM guide</a>
+      <a href="/ga4-channel-mapping/" aria-current="page">GA4 channels</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="wrap breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / GA4 channel mapping</nav>
+  <section class="wrap hero" style="padding-top:14px">
+    <h1>GA4 channel grouping cheat sheet</h1>
+    <p class="lead">Which Default Channel Group does a tagged link land in? Use this table to choose utm_source and utm_medium values that report under the channel you expect.</p>
+  </section>
+  <article class="wrap content">
+    <h2>How GA4 decides the channel for tagged links</h2>
+    <p>For traffic you tag yourself (manual traffic), GA4 looks at the source, the medium, and sometimes the campaign name, and checks them against a list of rules. The rules use Google's own lists of search, social, video, and shopping sites. Google notes that the definitions can change over time, so confirm against <a href="https://support.google.com/analytics/answer/9756891?hl=en" rel="noopener">Google's Default channel group help page</a> when a channel looks wrong.</p>
+    <div class="callout green">Two patterns appear again and again. The <strong>paid medium pattern</strong> is <code>^(.*cp.*|ppc|retargeting|paid.*)$</code>: it matches <code>cpc</code>, <code>ppc</code>, <code>retargeting</code>, and anything starting with <code>paid</code>. The <strong>shopping campaign pattern</strong> is <code>^(.*(([^a-df-z]|^)shop|shopping).*)$</code> and is tested against the campaign name.</div>
+
+    <h2>Channel rules for manual traffic</h2>
+    <div class="prose-table"><table>
+      <thead><tr><th>Channel</th><th>Rule (manual traffic)</th><th>Tagged link example</th></tr></thead>
+      <tbody>
+        <tr><td>Direct</td><td>Source is <code>(direct)</code> and medium is <code>(none)</code> or <code>(not set)</code></td><td>No tags</td></tr>
+        <tr><td>Cross-network</td><td>Campaign name contains <code>cross-network</code></td><td><code>utm_campaign=cross-network_launch</code></td></tr>
+        <tr><td>Paid Shopping</td><td>Shopping site source or shopping campaign name, and a paid medium</td><td><code>utm_source=amazon&amp;utm_medium=cpc</code></td></tr>
+        <tr><td>Paid Search</td><td>Search engine source and a paid medium</td><td><code>utm_source=google&amp;utm_medium=cpc</code></td></tr>
+        <tr><td>Paid Social</td><td>Social site source and a paid medium</td><td><code>utm_source=facebook&amp;utm_medium=paid_social</code></td></tr>
+        <tr><td>Paid Video</td><td>Video site source and a paid medium</td><td><code>utm_source=youtube&amp;utm_medium=cpc</code></td></tr>
+        <tr><td>Display</td><td>Medium is <code>display</code>, <code>banner</code>, <code>expandable</code>, <code>interstitial</code>, or <code>cpm</code></td><td><code>utm_medium=banner</code></td></tr>
+        <tr><td>Paid Other</td><td>A paid medium with no matching source list</td><td><code>utm_source=niche_blog&amp;utm_medium=cpc</code></td></tr>
+        <tr><td>Organic Shopping</td><td>Shopping site source or shopping campaign name</td><td><code>utm_source=etsy</code></td></tr>
+        <tr><td>Organic Social</td><td>Social site source, or medium is <code>social</code>, <code>social-network</code>, <code>social-media</code>, or <code>sm</code></td><td><code>utm_source=linkedin&amp;utm_medium=social</code></td></tr>
+        <tr><td>Organic Video</td><td>Video site source, or medium contains <code>video</code></td><td><code>utm_source=youtube&amp;utm_medium=video</code></td></tr>
+        <tr><td>Organic Search</td><td>Search engine source, or medium is exactly <code>organic</code></td><td><code>utm_medium=organic</code></td></tr>
+        <tr><td>Email</td><td>Medium or source is <code>email</code>, <code>e-mail</code>, <code>e_mail</code>, or <code>e mail</code></td><td><code>utm_source=newsletter&amp;utm_medium=email</code></td></tr>
+        <tr><td>Affiliates</td><td>Medium is <code>affiliate</code></td><td><code>utm_medium=affiliate</code></td></tr>
+        <tr><td>Audio</td><td>Medium is exactly <code>audio</code></td><td><code>utm_source=podcast&amp;utm_medium=audio</code></td></tr>
+        <tr><td>SMS</td><td>Medium or source is exactly <code>sms</code></td><td><code>utm_medium=sms</code></td></tr>
+        <tr><td>Mobile Push Notifications</td><td>Medium ends with <code>push</code> or contains <code>mobile</code> or <code>notification</code>, or source is <code>firebase</code></td><td><code>utm_medium=push</code></td></tr>
+        <tr><td>Referral</td><td>Medium is <code>referral</code>, <code>app</code>, or <code>link</code></td><td><code>utm_medium=referral</code></td></tr>
+        <tr><td>AI Assistant</td><td>Medium is exactly <code>ai-assistant</code></td><td><code>utm_medium=ai-assistant</code></td></tr>
+        <tr><td>Unassigned</td><td>Nothing above matches</td><td><code>utm_medium=qr</code>, <code>utm_medium=newsletter</code></td></tr>
+      </tbody>
+    </table></div>
+    <p class="hint">Summarized from Google's published definitions for manual traffic. Google Ads, DV360, CM360, and SA360 traffic can also be classified by ad network or campaign type.</p>
+
+    <h2>Recommended tags by channel</h2>
+    <div class="prose-table"><table>
+      <thead><tr><th>You want the channel</th><th>Use source</th><th>Use medium</th></tr></thead>
+      <tbody>
+        <tr><td>Paid Search</td><td><code>google</code>, <code>bing</code></td><td><code>cpc</code></td></tr>
+        <tr><td>Paid Social</td><td><code>facebook</code>, <code>instagram</code>, <code>linkedin</code>, <code>x</code></td><td><code>paid_social</code></td></tr>
+        <tr><td>Organic Social</td><td><code>linkedin</code>, <code>x</code>, <code>facebook</code></td><td><code>social</code></td></tr>
+        <tr><td>Email</td><td><code>newsletter</code>, <code>mailchimp</code>, your email tool</td><td><code>email</code></td></tr>
+        <tr><td>Organic Video</td><td><code>youtube</code>, <code>vimeo</code></td><td><code>video</code></td></tr>
+        <tr><td>Display</td><td>publisher name</td><td><code>display</code> or <code>banner</code></td></tr>
+        <tr><td>Audio</td><td><code>podcast</code>, <code>spotify</code></td><td><code>audio</code></td></tr>
+        <tr><td>Affiliates</td><td>partner name</td><td><code>affiliate</code></td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Mistakes that scatter one channel across several</h2>
+    <ul>
+      <li><strong>Using <code>newsletter</code> as the medium.</strong> Put the newsletter name in the source and use <code>email</code> as the medium.</li>
+      <li><strong>Inventing paid mediums.</strong> <code>ads</code> or <code>sponsored</code> do not match the paid pattern. Stick with <code>cpc</code> or <code>paid_social</code>.</li>
+      <li><strong>Mixing case.</strong> Rules are not case sensitive, but the source and medium dimensions still split <code>Facebook</code> from <code>facebook</code>.</li>
+      <li><strong>Changing spellings mid-campaign.</strong> Keep one sheet of approved values, such as the <a href="/#sheet">saved campaign sheet</a>.</li>
+    </ul>
+    <p>The builder on the <a href="/">home page</a> shows a "Likely GA4 default channel" estimate for each link as you type, using the manual-traffic rules above.</p>
+
+    <h2>FAQ</h2>
+<details class="faq"><summary>Can I edit GA4's default channel group?</summary><p>No. The default channel group is defined by Google and cannot be edited. To apply your own rules, create a custom channel group in GA4, which starts as a copy of the default group.</p></details>
+<details class="faq"><summary>Why does my tagged link show as Unassigned?</summary><p>Unassigned means the source and medium did not match any default channel rule. Mediums such as qr, print, partner, or newsletter often cause this. Use a recognized medium like email or referral, or build a custom channel group.</p></details>
+<details class="faq"><summary>Does utm_medium=cpc always mean Paid Search?</summary><p>No. A paid medium such as cpc is combined with the source. With a search engine source it is Paid Search, with a social source it is Paid Social, and with an unknown source it is Paid Other.</p></details>
+  </article>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>LinkForge UTM Studio. Free campaign link tools that run in your browser.</div>
+    <div class="foot-links">
+      <a href="/">UTM builder</a>
+      <a href="/bulk-utm-builder/">Bulk UTM builder</a>
+      <a href="/utm-guide/">UTM naming guide</a>
+      <a href="/ga4-channel-mapping/">GA4 channel mapping</a>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
